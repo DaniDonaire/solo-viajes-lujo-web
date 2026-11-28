@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require __DIR__.'/includes/form-submit.php';
 
 $list = ($_POST['admin_section'] ?? '') === 'agencias' ? 'admin_news_agencias_visul.php' : 'admin_news_visul.php';
@@ -28,7 +29,7 @@ $message = svl_admin_form($list, static function () {
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar una oferta</TITLE>
 </HEAD>
 <body>

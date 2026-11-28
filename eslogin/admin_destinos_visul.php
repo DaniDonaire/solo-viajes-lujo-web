@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require_once __DIR__.'/includes/sql_admin.php';
 require_once __DIR__.'/includes/execute_sql_admin.php';
 require_once __DIR__.'/includes/list-controls.php';
@@ -21,29 +22,12 @@ $listParameters = $listOptions;
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Visualizar destinos</TITLE>
-	
-	<script language="JavaScript" type="text/JavaScript">
-		// Fonction qui permet de controler le formulaire avant de l'envoyer
-		function controle(id)
-		{
-			document.formulaire.id.value=id;
-			var opcion = confirm("Seguro que quieres borrar destino");
-			if (opcion == true) {
-				document.formulaire.submit();
-			} 
-		}
-
-	
-	</script>
 	
 	
 </HEAD>
 <body>
-<form name="formulaire" method="post" action="admin_destinos_supp.php" enctype="multipart/form-data">
-<input type="hidden" name="id" value="">
-</form>
 <table width="800px"  border="0" cellspacing="0" cellpadding="0">
 	<tr>
 		<td colspan="2"><img src="top.jpg" width="800" height="120" ></td>
@@ -86,7 +70,7 @@ $listParameters = $listOptions;
 				<tr>
 					<td bgcolor="#EBEBEB" align="center" colspan="2">
 						<strong>
-							<font color="#000099" size="2" face="Verdana"><? echo "$nombre_pais"; ?></font>
+							<font color="#000099" size="2" face="Verdana"><?= svl_admin_escape($nombre_pais) ?></font>
 						</strong>
 					</td>
 				</tr>
@@ -96,7 +80,7 @@ $listParameters = $listOptions;
 							<tr>
 								<td width="40%">&nbsp;</td>
 								<td width="30%" align="center"><a href="admin_destinos_modif.php?id=<? echo "$id_pais"; ?>">Visualizar</a></td>
-								<td width="30%" align="center"><a href="javascript:controle(<? echo "$id_pais"; ?>)">Quitar</a></td>
+								<td width="30%" align="center"><?php svl_admin_delete_form('admin_destinos_supp.php', $id_pais, svl_list_url($listPath, $listParameters)); ?></td>
 							</tr>
 						</table>
 					</td>

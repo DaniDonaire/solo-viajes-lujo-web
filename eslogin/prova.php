@@ -1,6 +1,4 @@
 <?php
-include('includes/sql_admin.php');
-include('includes/execute_sql_admin.php');
-
-echo normaliza('JapÛn');
-?>
+http_response_code(410);
+header('Content-Type: text/plain; charset=UTF-8');
+exit('Esta ruta antigua ya no est√° disponible. Abre el formulario actual del panel.');

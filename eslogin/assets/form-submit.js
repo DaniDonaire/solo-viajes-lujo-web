@@ -28,6 +28,10 @@
                     return;
                 }
                 var message = data && typeof data.message === 'string' ? data.message : '';
+                if (data && typeof data.csrf_token === 'string') {
+                    var csrf = form.querySelector('[name="_csrf"]');
+                    if (csrf) csrf.value = data.csrf_token;
+                }
                 if (!message && response.status === 413) message = 'La imagen supera el tamaño permitido por el servidor.';
                 if (!message && response.status === 401) message = 'La sesión del administrador ha caducado. Vuelve a iniciar sesión.';
                 if (!message && (response.status === 403 || response.status === 405)) message = 'El servidor no permite publicar desde este formulario.';

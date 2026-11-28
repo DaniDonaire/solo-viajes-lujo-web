@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 /** Contact and newsletter views. Protected by eslogin/.htaccess on Apache. */
 require __DIR__.'/includes/inbox-data.php';
 header('Content-Type: text/html; charset=UTF-8');

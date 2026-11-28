@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 header('Content-Type: application/json; charset=UTF-8');
 $valor = $_POST['id_pais'] ?? '';
 $idPais = filter_var($valor === '' ? '0' : $valor, FILTER_VALIDATE_INT, array('options' => array('min_range' => 0)));

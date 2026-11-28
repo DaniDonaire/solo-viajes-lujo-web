@@ -1,16 +1,19 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require __DIR__.'/includes/form-submit.php';
 
 $message = svl_admin_form('admin_destinos_visul.php', static function () {
     $name = svl_admin_text('nombre_destino', 'Nombre del destino', true);
-    $slug = svl_admin_slug($name);
+    $id = svl_admin_number('id_pais', 'Destino');
+    $current = svl_admin_place('paises_svl', $id);
+    $slug = svl_admin_existing_slug($current['nombre_pagina_pais']);
     $image = svl_admin_image(false);
     $active = svl_admin_text('activo', 'Activo') === 'on' ? 1 : 0;
     $root = dirname(__DIR__).'/destinos';
-    $filename = $slug.'.jpg';
+    $filename = $image['name'] ?? null;
     svl_admin_save(
-        'UPDATE paises_svl SET nombre_pais=?, nombre_pagina_pais=?, imagen_pais=?, activo=? WHERE id_pais=?',
-        array($name, $slug, $filename, $active, svl_admin_number('id_pais', 'Destino')),
+        'UPDATE paises_svl SET nombre_pais=?, nombre_pagina_pais=?, imagen_pais=COALESCE(?, imagen_pais), activo=? WHERE id_pais=?',
+        array($name, $slug, $filename, $active, $id),
         static function () use ($root, $slug, $filename, $image) {
             $directory = $root.'/'.$slug;
             svl_admin_directory($directory);
@@ -26,7 +29,7 @@ $message = svl_admin_form('admin_destinos_visul.php', static function () {
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Modificado destino</TITLE>
 </HEAD>
 <body>

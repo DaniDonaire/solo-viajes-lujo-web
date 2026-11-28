@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require __DIR__.'/includes/form-submit.php';
 
 $message = svl_admin_form('admin_destinos_visul.php', static function () {
@@ -7,7 +8,7 @@ $message = svl_admin_form('admin_destinos_visul.php', static function () {
     $image = svl_admin_image(true);
     $active = svl_admin_text('activo', 'Activo') === 'on' ? 1 : 0;
     $root = dirname(__DIR__).'/destinos';
-    $filename = $slug.'.jpg';
+    $filename = $image['name'];
     svl_admin_save(
         'INSERT INTO paises_svl (nombre_pais, nombre_pagina_pais, imagen_pais, activo) VALUES (?, ?, ?, ?)',
         array($name, $slug, $filename, $active),
@@ -26,7 +27,7 @@ $message = svl_admin_form('admin_destinos_visul.php', static function () {
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar un destino</TITLE>
 </HEAD>
 <body>

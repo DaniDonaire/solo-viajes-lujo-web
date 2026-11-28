@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/bootstrap.php';
 
 function seConnecter($flags = 0) {
 	$svlDb = svl_database_configuration('web');
@@ -16,7 +16,7 @@ function seConnecter($flags = 0) {
 	}
 
 	//mysql_query('SET NAMES LATIN1');
-	$link->set_charset("utf8");
+	$link->set_charset("utf8mb4");
 	return $link;
 
 }
@@ -57,9 +57,6 @@ function execute_sql($sql) {
 }
 
 function num_rows($result) {
-	$link = seConnecter();
-	$rows = mysql_num_rows($result);
-	seDeconnecter($link);
-	return $rows;
+	return $result instanceof mysqli_result ? $result->num_rows : 0;
 }
 ?>

@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
 
-// Récupération des parametres
+// RÃ©cupÃ©ration des parametres
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
 if ($id === null || $id === false) {
 	http_response_code(404);
@@ -14,7 +15,7 @@ if ($id === null || $id === false) {
 $sql_all_paises = sql_paises_svl();
 $result_all_paises = execute_sql($sql_all_paises);	
 
-// Création des requettes sql
+// CrÃ©ation des requettes sql
 $sql_especialidad_id = sql_especialidad_id($id);
 
 // Execution des requettes Sql
@@ -43,7 +44,7 @@ $activo = $RS['activo'];
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Modificar Especialidad</TITLE>
 
 		<link rel="stylesheet" type="text/css" href="jquery/css/smoothness/jquery-ui-1.9.0.custom.css" />
@@ -92,8 +93,9 @@ $activo = $RS['activo'];
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Modificar Especialidad</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_especialidad_modif_script.php" onSubmit="return controle();" enctype="multipart/form-data">
-				<input type="hidden" name="id_destino" value="<? echo "$id_destino"; ?>">
-				<input type="hidden" name="imagen_ant" value="<? echo "$imagen"; ?>">
+                <?php svl_admin_csrf_field(); ?>
+				<input type="hidden" name="id_destino" value="<?= svl_admin_escape($id_destino) ?>">
+				<input type="hidden" name="imagen_ant" value="<?= svl_admin_escape($imagen) ?>">
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 				
 					<tr>
@@ -102,7 +104,7 @@ $activo = $RS['activo'];
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Nombre Especialidad :</font>
 							</strong>
 							<br>
-							<input name="nombre_especialidad" type="text" size="80" value="<? echo "$destino"; ?>">
+							<input name="nombre_especialidad" type="text" size="80" value="<?= svl_admin_escape($destino) ?>">
 						</td>
 					</tr>
 					
@@ -120,12 +122,12 @@ $activo = $RS['activo'];
 									$nombre_pais = $RS["nombre_pais"];
 									if ($id_pais == $id_pais_2) {
 ?>
-										<option value="<?php echo "$id_pais_2"; ?>" selected="selected"><?php echo "$nombre_pais"; ?></option>
+										<option value="<?= svl_admin_escape($id_pais_2) ?>" selected="selected"><?= svl_admin_escape($nombre_pais) ?></option>
 <?php
 									}	
 									else {
 ?>
-										<option value="<?php echo "$id_pais_2"; ?>"><?php echo "$nombre_pais"; ?></option>
+										<option value="<?= svl_admin_escape($id_pais_2) ?>"><?= svl_admin_escape($nombre_pais) ?></option>
 <?php
 									}
 							}									

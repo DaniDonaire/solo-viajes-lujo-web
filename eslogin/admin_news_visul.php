@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 $listPath = 'admin_news_visul.php';
 require __DIR__.'/includes/news-list.php';
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Visualizar las news</TITLE>
 </HEAD>
 <body>
@@ -62,7 +63,7 @@ require __DIR__.'/includes/news-list.php';
 				<tr>
 					<td bgcolor="#EBEBEB" align="center" colspan="2">
 						<strong>
-							<font color="#000099" size="2" face="Verdana"><? echo "$titulo"; ?></font>
+							<font color="#000099" size="2" face="Verdana"><?= svl_admin_escape($titulo) ?></font>
 						</strong>
 					</td>
 				</tr>
@@ -143,13 +144,13 @@ require __DIR__.'/includes/news-list.php';
 				<tr>
 					<td >
 						<strong>
-							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Pais Especializacion : <? echo "$nombre_pais"; ?></font>
+							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Pais Especializacion : <?= svl_admin_escape($nombre_pais) ?></font>
 						</strong>
 						<br>
 					</td>
 					<td >
 						<strong>
-							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Destino : <? echo "$destino"; ?></font>
+							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Destino : <?= svl_admin_escape($destino) ?></font>
 						</strong>
 						<br>
 					</td>
@@ -162,7 +163,7 @@ require __DIR__.'/includes/news-list.php';
 							<tr>
 								<td width="40%">&nbsp;</td>
 								<td width="30%" align="center"><a href="admin_news_modif.php?id=<? echo "$id_new"; ?>">Visualizar</a></td>
-								<td width="30%" align="center"><a href="admin_news_supp.php?id=<? echo "$id_new"; ?>" onclick="if (! confirm('Seguro que quieres borrar new?')) return false;">Quitar</a></td>			
+								<td width="30%" align="center"><?php svl_admin_delete_form('admin_news_supp.php', $id_new, svl_list_url($listPath, $listParameters)); ?></td>
 							</tr>
 						</table>
 					</td>

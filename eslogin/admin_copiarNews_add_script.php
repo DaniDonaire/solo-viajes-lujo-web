@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require __DIR__.'/includes/form-submit.php';
 
 $message = svl_admin_form('admin_copiarNews_add.php', static function () {
@@ -17,7 +18,7 @@ $message = svl_admin_form('admin_copiarNews_add.php', static function () {
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Copiada News</TITLE>
 </HEAD>
 <body>

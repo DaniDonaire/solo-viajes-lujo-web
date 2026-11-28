@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
@@ -10,7 +11,7 @@ $id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar una oferta</TITLE>
 
 <script language="JavaScript" type="text/JavaScript">
@@ -67,6 +68,7 @@ $id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Copiar News</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_copiarNews_add_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+                <?php svl_admin_csrf_field(); ?>
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 
 					<tr>
@@ -86,11 +88,11 @@ $id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE
 												if ($id_lanzamiento_1 == $id_lanzamiento)
 												{
 ?>
-											<option value="<?php echo "$id_lanzamiento"; ?>" selected="selected"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanzamiento) ?>" selected="selected"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												} else {
 ?>											
-											<option value="<?php echo "$id_lanzamiento"; ?>"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanzamiento) ?>"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												}
 											}
@@ -117,11 +119,11 @@ $id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE
 												if ($id_lanzamiento_2 == $id_lanzamiento)
 												{
 ?>
-											<option value="<?php echo "$id_lanzamiento"; ?>" selected="selected"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanzamiento) ?>" selected="selected"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												} else {
 ?>											
-											<option value="<?php echo "$id_lanzamiento"; ?>"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanzamiento) ?>"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												}
 											}
@@ -144,7 +146,7 @@ $id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE
 												$id_new = $RS["id_news"];
 												$titulo = $RS["titulo"];
 ?>
-											<option value="<?php echo "$id_new"; ?>"><?php echo "$titulo"; ?></option>
+											<option value="<?= svl_admin_escape($id_new) ?>"><?= svl_admin_escape($titulo) ?></option>
 <?php
 											}
 ?>

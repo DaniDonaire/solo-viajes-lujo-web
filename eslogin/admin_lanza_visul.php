@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require_once __DIR__.'/includes/sql_admin.php';
 require_once __DIR__.'/includes/execute_sql_admin.php';
 require_once __DIR__.'/includes/list-controls.php';
@@ -20,7 +21,7 @@ $listParameters = $listOptions;
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Visualizar el banner</TITLE>
 </HEAD>
 <body>
@@ -53,7 +54,7 @@ $listParameters = $listOptions;
 			{
 				$nombre = $RS["nombre"];
 				$id_lanzamiento = $RS["id_lanzamiento"];
-				
+
 				$texto_click = $RS["texto_click"];
 				$logo = $RS["logo"];
 				$texto_cabecera = $RS["texto_cabecera"];
@@ -67,11 +68,11 @@ $listParameters = $listOptions;
 				<tr>
 					<td bgcolor="#EBEBEB" align="center" colspan="2">
 						<strong>
-							<font color="#000099" size="2" face="Verdana"><? echo "$nombre"; ?></font>
+							<font color="#000099" size="2" face="Verdana"><?= svl_admin_escape($nombre) ?></font>
 						</strong>
 					</td>
 				</tr>
-				
+
 				<tr>
 					<td width="20%">
 						<strong>
@@ -90,7 +91,7 @@ $listParameters = $listOptions;
 							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Texto cabecera : </font>
 						</strong>
 					</td>
-					<td width="80%"> <? echo "$texto_cabecera"; ?></td>					
+					<td width="80%"> <? echo "$texto_cabecera"; ?></td>
 				</tr>
 								<tr>
 					<td>&nbsp;</td>
@@ -100,7 +101,7 @@ $listParameters = $listOptions;
 						<strong>
 						<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Logo cabecera :</font>
 						</strong>
-						
+
 						<select name="logo_cab">
 							<option value="S" <? if ($logo == 'S') {echo'selected="selected"';} ?>>Soloviajesdelujo</option>
 							<option value="W" <? if ($logo == 'W') {echo'selected="selected"';} ?>>Worldcruceros</option>
@@ -108,9 +109,9 @@ $listParameters = $listOptions;
 							<option value="E" <? if ($logo == 'E') {echo'selected="selected"';} ?>>Eventos3mundos</option>
 							<option value="M" <? if ($logo == 'M') {echo'selected="selected"';} ?>>Entre3mundos</option>
 						</select>
-						</td>	
+						</td>
 				</tr>
-	
+
 				<tr>
 					<td width="30%">
 						<strong>
@@ -118,14 +119,14 @@ $listParameters = $listOptions;
 							<input name="esbanner" type="checkbox" <? if ($logo_pie_svl == 1) {echo'checked="checked"';} ?> disabled>
 						</strong>
 					</td>
-					
+
 					<td width="70%">
 						<strong>
 							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">logo pie wrld  wrld :</font>
 							<input name="esbanner" type="checkbox" <? if ($logo_pie_wrld == 1) {echo'checked="checked"';} ?> disabled>
 						</strong>
 					</td>
-				</tr>	
+				</tr>
 				<tr>
 					<td width="30%">
 						<strong>
@@ -133,63 +134,63 @@ $listParameters = $listOptions;
 							<input name="esbanner" type="checkbox" <? if ($logo_pie_cru == 1) {echo'checked="checked"';} ?> disabled>
 						</strong>
 					</td>
-					
+
 					<td width="70%">
 						<strong>
 							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">logo pie Eventos3Mundos :</font>
 							<input name="esbanner" type="checkbox" <? if ($logo_pie_eve == 1) {echo'checked="checked"';} ?> disabled>
 						</strong>
 					</td>
-				</tr>	
-				
+				</tr>
+
 				<tr>
 					<td>&nbsp;</td>
 				</tr>
-				
-				<tr>								
-								
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-1.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo 1</a></td>
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-2.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo 2</a></td>
-				
+
+				<tr>
+
+					<td width="30%"><a href="../newsletter/ofertas/news-1.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo 1</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-2.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo 2</a></td>
+
 				</tr>
-					
-				<tr>								
-								
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias</a></td>	
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias.php?id_lanza=<? echo "$id_lanzamiento"; ?>&idioma=ca" target="_blank">Ver modelo Agencias Catala</a></td>						
-				</tr>	
-				
-				<tr>								
-								
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-incentivos.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias Incentivos</a></td>	
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias-2.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo</a></td>						
-				</tr>	
-				
-				<tr>								
-								
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias-3-all.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo con todos los viajes</a></td>	
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias-3.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo con 3 viajes</a></td>						
-				</tr>	
-				
-				
-				<tr>						
+
+				<tr>
+
+					<td width="30%"><a href="../newsletter/ofertas/news-agencias.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-agencias.php?id_lanza=<? echo "$id_lanzamiento"; ?>&idioma=ca" target="_blank">Ver modelo Agencias Catala</a></td>
+				</tr>
+
+				<tr>
+
+					<td width="30%"><a href="../newsletter/ofertas/news-incentivos.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias Incentivos</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-agencias-2.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo</a></td>
+				</tr>
+
+				<tr>
+
+					<td width="30%"><a href="../newsletter/ofertas/news-agencias-3-all.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo con todos los viajes</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-agencias-3.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Agencias nuevo con 3 viajes</a></td>
+				</tr>
+
+
+				<tr>
 
 					<td width="30%"><a href="admin_lanza_modif.php?id=<? echo "$id_lanzamiento"; ?>">Visualizar</a></td>
-					<td width="70%"><a href="admin_lanza_supp.php?id=<? echo "$id_lanzamiento"; ?>">Quitar</a></td>
-					
+					<td width="70%"><?php svl_admin_delete_form('admin_lanza_supp.php', $id_lanzamiento, svl_list_url($listPath, $listParameters)); ?></td>
+
 				</tr>
-				
+
 				<tr>
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-11.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo NUEVO 1</a></td>
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-22.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo NUEVO 2</a></td>
+					<td width="30%"><a href="../newsletter/ofertas/news-11.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo NUEVO 1</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-22.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo NUEVO 2</a></td>
 				</tr>
-				
-				<tr>								
-								
-					<td width="30%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-animoterapia.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Animoterapia</a></td>	
-					<td width="70%"><a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-animoterapia-cat.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Animoterapia CAT</a></td>							
-				</tr>	
-				
+
+				<tr>
+
+					<td width="30%"><a href="../newsletter/ofertas/news-animoterapia.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Animoterapia</a></td>
+					<td width="70%"><a href="../newsletter/ofertas/news-animoterapia-cat.php?id_lanza=<? echo "$id_lanzamiento"; ?>" target="_blank">Ver modelo Animoterapia CAT</a></td>
+				</tr>
+
 				<tr>
 					<td>&nbsp;</td>
 				</tr>

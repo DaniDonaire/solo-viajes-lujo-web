@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
@@ -6,7 +7,7 @@ include('includes/execute_sql_admin.php');
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar una oferta</TITLE>
 
 	<link rel="stylesheet" type="text/css" href="jquery/css/smoothness/jquery-ui-1.9.0.custom.css" />
@@ -80,6 +81,7 @@ include('includes/execute_sql_admin.php');
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Anadir Destino</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_destinos_add_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+                <?php svl_admin_csrf_field(); ?>
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 															
 					<tr>

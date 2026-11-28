@@ -1,39 +1,9 @@
 <?php
-// Importation des fichiers
-include('includes/sql_admin.php');
-include('includes/execute_sql_admin.php');
-
-// Récupération des parametres
-$id = $_GET['id'];
-
-
-// Supprimer un bateau
-$sql_delete_news = sql_delete_news($id);
-execute_sql($sql_delete_news);
-
-$message = "News eliminada !";
-?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<HTML>
-<HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
-	<TITLE>Quitar la News</TITLE>
-</HEAD>
-<body>
-<table width="800px"  border="0" cellspacing="0" cellpadding="0">
-	<tr>
-		<td colspan="2"><img src="top.jpg" width="800" height="120" ></td>
-	</tr>
-	<tr>
-		<td valign="top" width="200">
-<?php
-		include("includes/menu.php");
- ?>
- 		</td>
-		<td width="600">
-			<?php echo $message; ?>
-		</td>
-	</tr>
-</table>
-</body>
-</HTML>
+require __DIR__.'/includes/form-submit.php';
+$list = svl_admin_return_url('admin_news_visul.php');
+$message = svl_admin_form($list, static function () {
+    svl_admin_save('DELETE FROM newsletter WHERE id_news=?', array(svl_admin_number('id', 'Registro')));
+    return 'Registro eliminado correctamente.';
+});
+header('Location: '.$list, true, 303);
+exit;

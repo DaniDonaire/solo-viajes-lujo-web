@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
 
-// Récupération des parametres
+// RÃ©cupÃ©ration des parametres
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
 if ($id === null || $id === false) {
 	http_response_code(404);
@@ -11,7 +12,7 @@ if ($id === null || $id === false) {
 }
 
 
-// Création des requettes sql
+// CrÃ©ation des requettes sql
 $sql_news_id = sql_news_id($id);
 
 // Execution des requettes Sql
@@ -52,7 +53,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Modificar el banner</TITLE>
 
 <script language="JavaScript" type="text/JavaScript">
@@ -111,9 +112,10 @@ $result_all_paises = execute_sql($sql_all_paises);
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Modificar la oferta</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_news_modif_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+                <?php svl_admin_csrf_field(); ?>
 				<input type="hidden" name="admin_section" value="agencias">
-				<input type="hidden" name="form_id_new" value="<? echo "$id_new"; ?>">
-				<input type="hidden" name="imagen_ant" value="<? echo "$imagen"; ?>">
+				<input type="hidden" name="form_id_new" value="<?= svl_admin_escape($id_new) ?>">
+				<input type="hidden" name="imagen_ant" value="<?= svl_admin_escape($imagen) ?>">
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 				
 					
@@ -134,11 +136,11 @@ $result_all_paises = execute_sql($sql_all_paises);
 												if ($id_lanza == $id_lanzamiento)
 												{
 ?>
-											<option value="<?php echo "$id_lanza"; ?>" selected="selected"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanza) ?>" selected="selected"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												} else {
 ?>
-											<option value="<?php echo "$id_lanza"; ?>"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanza) ?>"><?= svl_admin_escape($nombre) ?></option>
 <?php
 												}
 											}
@@ -154,7 +156,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">titulo :</font>
 							</strong>
 							<br>
-							<input name="titulo" type="text" size="80" value="<? echo "$titulo"; ?>">
+							<input name="titulo" type="text" size="80" value="<?= svl_admin_escape($titulo) ?>">
 						</td>
 					</tr>
 					
@@ -180,7 +182,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 								</tr>
 								<tr>
 									<td>
-										<textarea name="texto" cols="60" rows="10"><? echo "$texto"; ?></textarea>
+										<textarea name="texto" cols="60" rows="10"><?= svl_admin_escape($texto) ?></textarea>
 									</td>
 								</tr>
 							</table>
@@ -227,7 +229,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 								</tr>
 								<tr>
 									<td>
-										<textarea name="textoAmp" cols="60" rows="10"><? echo "$textoAmp"; ?></textarea>
+										<textarea name="textoAmp" cols="60" rows="10"><?= svl_admin_escape($textoAmp) ?></textarea>
 									</td>
 								</tr>
 							</table>
@@ -240,7 +242,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">orden :</font>
 							</strong>
 							<br>
-							<input name="orden" type="text" size="2" maxlength="2" value="<? echo "$orden"; ?>">
+							<input name="orden" type="text" size="2" maxlength="2" value="<?= svl_admin_escape($orden) ?>">
 						</td>
 						
 						<td>
@@ -264,7 +266,7 @@ $result_all_paises = execute_sql($sql_all_paises);
 							<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">descuento :</font>
 							</strong>
 							<br>
-							<input name="descuento" type="text" size="2" maxlength="2" value="<? echo "$descuento"; ?>">
+							<input name="descuento" type="text" size="2" maxlength="2" value="<?= svl_admin_escape($descuento) ?>">
 						</td>								
 						
       				</tr>		
@@ -301,11 +303,11 @@ $result_all_paises = execute_sql($sql_all_paises);
 												if ($id_pais_espe == $id_pais)
 												{
 ?>
-											<option value="<?php echo "$id_pais"; ?>" selected="selected"><?php echo "$nombre_pais"; ?></option>
+											<option value="<?= svl_admin_escape($id_pais) ?>" selected="selected"><?= svl_admin_escape($nombre_pais) ?></option>
 <?php
 												} else {
 ?>
-											<option value="<?php echo "$id_pais"; ?>"><?php echo "$nombre_pais"; ?></option>
+											<option value="<?= svl_admin_escape($id_pais) ?>"><?= svl_admin_escape($nombre_pais) ?></option>
 <?php
 												}												
 											}

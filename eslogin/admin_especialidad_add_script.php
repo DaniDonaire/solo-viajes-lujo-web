@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 require __DIR__.'/includes/form-submit.php';
 
 $message = svl_admin_form('admin_especialidad_visul.php?seccion=especialidades', static function () {
@@ -8,7 +9,7 @@ $message = svl_admin_form('admin_especialidad_visul.php?seccion=especialidades',
     $image = svl_admin_image();
     $active = svl_admin_text('activo', 'Activo') === 'on' ? 1 : 0;
     $root = dirname(__DIR__).'/viajes';
-    $filename = $image === null ? '' : $slug.'.jpg';
+    $filename = $image['name'] ?? '';
     svl_admin_save(
         'INSERT INTO destinos_svl (id_pais, destino, nombre_pagina_destino, imagen_destino, activo) VALUES (?, ?, ?, ?, ?)',
         array($country, $name, $slug, $filename, $active),
@@ -28,7 +29,7 @@ $message = svl_admin_form('admin_especialidad_visul.php?seccion=especialidades',
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar una especialidad</TITLE>
 </HEAD>
 <body>

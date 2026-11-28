@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 header('Content-Type: application/json; charset=UTF-8');
 $nombre = $_POST['nombre_pais'] ?? '';
 if (!is_string($nombre) || $nombre === '' || $nombre === '0') {

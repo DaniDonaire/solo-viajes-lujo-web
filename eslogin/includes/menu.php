@@ -1,6 +1,6 @@
 <?php
 /** Shared navigation only. Existing page actions and access protection stay in place. */
-require_once __DIR__.'/../../config/database.php';
+require_once __DIR__.'/bootstrap.php';
 $svlNavPage = basename($_SERVER['SCRIPT_NAME'] ?? ($_SERVER['PHP_SELF'] ?? ''));
 $svlNavView = isset($_GET['view']) && is_string($_GET['view']) ? $_GET['view'] : 'contacts';
 if ($svlNavView === 'newsletter_history'
@@ -53,9 +53,7 @@ $svlNavIsActive = static function (array $link) use ($svlNavPage, $svlNavView, $
 };
 ?>
 <link rel="stylesheet" href="assets/admin.css">
-<?php if (preg_match('/^admin_(?:(?:destinos|especialidad|news(?:_agencias)?|lanza)_(?:add|modif)|copiarNews_add)\.php$/D', $svlNavPage)): ?>
 <script src="assets/form-submit.js" data-read-only="<?php echo $svlNavEnvironment === 'production' ? 'false' : 'true'; ?>" defer></script>
-<?php endif; ?>
 <aside class="svl-admin-sidebar" aria-label="Administraci&oacute;n">
     <a class="svl-admin-brand" href="admin_especialidad_visul.php">
         <span>Solo Viajes de Lujo<small>Administraci&oacute;n</small></span>

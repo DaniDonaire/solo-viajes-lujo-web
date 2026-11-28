@@ -1,13 +1,7 @@
 <?php
-include ("../../include/sql.php");
-include ("../../include/execute_sql.php");
+require __DIR__.'/../../include/newsletter-preview.php';
 
-if ($_GET["id_lanza"] != ""){
-	$id_lanza = $_GET["id_lanza"];
-}
-else {
-	$id_lanza = 1;
-}
+
 $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 
 ?>
@@ -15,14 +9,14 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es-es">
 <head>
         
-<meta property="og:title" content="<? echo "$titulo"; ?>">
+<meta property="og:title" content="<?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">       
 		<link rel="StyleSheet" href="css/estilos.css" type="text/css"> 
     	<!-- NAME: 1 COLUMN -->
-        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><? echo "$titulo"; ?></title>
+        <title><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
         
 		
 </head> 
@@ -89,7 +83,7 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 													$id_new = $RS["id_news"];
 													$titulo = $RS["titulo"];
 													$imagen = $RS["imagen"];
-													$texto = $RS["texto"];
+													$texto = (string) ($RS["texto"] ?? "");
 													$texto = preg_replace('@(\[web=([^\]]*)]([^\]]*)\[\/web\])@', '<a href="\2" class="estilolink" target="_blank">\3</a>', $texto);
 													$destino = $RS["nombre_pagina_destino"];
 									 ?>
@@ -99,7 +93,7 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 												<td class="headerContainer" style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign="top">
 													<table class="mcnImageBlock" style="min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%" cellspacing="0" cellpadding="0" border="0">
 													<tbody class="mcnImageBlockOuter">
-													<h1 align="center" style="color: #FFFFFF;"><? echo "$titulo"; ?></h1>
+													<h1 align="center" style="color: #FFFFFF;"><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h1>
 													<tr>
 														<td style="padding: 0px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class="mcnImageBlockInner" valign="top">
 															<table class="mcnImageContentContainer" style="min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" align="left" width="100%" cellspacing="0" cellpadding="0" border="0">

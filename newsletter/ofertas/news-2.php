@@ -1,19 +1,13 @@
 <?php
-include ("../../include/sql.php");
-include ("../../include/execute_sql.php");
+require __DIR__.'/../../include/newsletter-preview.php';
 
 //$id_lanza = $_GET["id_lanza"];
-if ($_GET["id_lanza"] != ""){
-	$id_lanza = $_GET["id_lanza"];
-}
-else {
-	$id_lanza = 1;
-}
+
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Soloviajesdelujo.com</title>
 
 <link type="text/css" rel="stylesheet" media="all" href="http://www.soloviajesdelujo.com/newsletter/ofertas/styles/estils-2.css?v=1323820464" />
@@ -21,7 +15,7 @@ else {
 
 </head>
 <body bgcolor="#ffffff">
-<center><font face="Verdana,Arial" size="1"><a style="color: #000;" href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-2.php?id_lanza=<? echo "$id_lanza"; ?>">Clic aquí si no visualiza correctamente este mensaje</a></font></center>
+<center><font face="Verdana,Arial" size="1"><a style="color: #000;" href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-2.php?id_lanza=<? echo "$id_lanza"; ?>">Clic aquÃ­ si no visualiza correctamente este mensaje</a></font></center>
 
 <table width="600" border="0" align="center" cellpadding="0" cellspacing="0" bgcolor="#312b2b">
 
@@ -30,7 +24,7 @@ else {
   </tr>
 
   <tr>
-          <td style="font: normal 18px Arial, Verdana; color:#ffffff" align="center">¡Solicite 3 deseos¡<br>Hacer el viaje de mis sueños.Único para mí y los míos.<br>Con la mejor relación calidad precio del mercado.<br>www.soloviajesdelujo.com<br>902106359 / 933621351 - info@soloviajesdelujo.com
+          <td style="font: normal 18px Arial, Verdana; color:#ffffff" align="center">Â¡Solicite 3 deseosÂ¡<br>Hacer el viaje de mis sueÃ±os.Ãšnico para mÃ­ y los mÃ­os.<br>Con la mejor relaciÃ³n calidad precio del mercado.<br>www.soloviajesdelujo.com<br>902106359 / 933621351 - info@soloviajesdelujo.com
           </td>
 
   </tr>
@@ -47,7 +41,7 @@ else {
 		$id_new = $RS["id_news"];
 		$titulo = $RS["titulo"];
 		$imagen = $RS["imagen"];
-		$texto = $RS["texto"];
+		$texto = (string) ($RS["texto"] ?? "");
 		$texto = preg_replace('@(\[web=([^\]]*)]([^\]]*)\[\/web\])@', '<a href="\2" class="estilolink" target="_blank">\3</a>', $texto);
 		$descuento = $RS["descuento"];	
 		$destino = $RS["destino"];			
@@ -64,7 +58,7 @@ else {
                   <table width="560" border="0" align="center" cellpadding="0" cellspacing="0">
                     <tr>
                       <td width="10"><center></center></td>
-                      <td width="490" style="font: bold 14px Arial, Verdana; color:#ffffff" align="left"><? echo "$titulo"; ?></td>
+                      <td width="490" style="font: bold 14px Arial, Verdana; color:#ffffff" align="left"><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
 					   <?php if ($descuento > 0) { ?> 
 						<td width="60" bgcolor="#960641" style="font: bold 14px Arial, Verdana; color:#ffffff" align="center">- <? echo "$descuento"; ?>%</td>
 					   <?php } else { ?> 

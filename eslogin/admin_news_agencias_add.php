@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
@@ -6,7 +7,7 @@ include('includes/execute_sql_admin.php');
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Para agregar una oferta</TITLE>
 
 <script language="JavaScript" type="text/JavaScript">
@@ -73,6 +74,7 @@ include('includes/execute_sql_admin.php');
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Anadir oferta</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_news_add_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+                <?php svl_admin_csrf_field(); ?>
 				<input type="hidden" name="admin_section" value="agencias">
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 										
@@ -90,7 +92,7 @@ include('includes/execute_sql_admin.php');
 												$id_lanzamiento = $RS["id_lanzamiento"];
 												$nombre = $RS["nombre"];
 ?>
-											<option value="<?php echo "$id_lanzamiento"; ?>"><?php echo "$nombre"; ?></option>
+											<option value="<?= svl_admin_escape($id_lanzamiento) ?>"><?= svl_admin_escape($nombre) ?></option>
 <?php
 											}
 ?>
@@ -240,7 +242,7 @@ include('includes/execute_sql_admin.php');
 												$id_pais = $RS["id_pais"];
 												$nombre_pais = $RS["nombre_pais"];
 ?>
-											<option value="<?php echo "$id_pais"; ?>"><?php echo "$nombre_pais"; ?></option>
+											<option value="<?= svl_admin_escape($id_pais) ?>"><?= svl_admin_escape($nombre_pais) ?></option>
 <?php
 											}
 ?>

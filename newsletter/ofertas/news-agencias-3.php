@@ -1,33 +1,27 @@
 <?php
-include ("../../include/sql.php");
-include ("../../include/execute_sql.php");
+require __DIR__.'/../../include/newsletter-preview.php';
 
-if ($_GET["id_lanza"] != ""){
-	$id_lanza = $_GET["id_lanza"];
-}
-else {
-	$id_lanza = 1;
-}
+
 $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="es" lang="es-es">
 <head>
-        
+
 <style>
     a { color: #FFFFFF; } 
  </style>
-<meta property="og:title" content="<? echo "$titulo"; ?>">
+<meta property="og:title" content="<?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">       
 		<link rel="StyleSheet" href="css/estilos.css" type="text/css"> 
     	<!-- NAME: 1 COLUMN -->
-        <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><? echo "$titulo"; ?></title>
-        
-		
+        <title><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
+
+
 </head> 
 <body id="archivebody" style="margin: 0;padding: 0;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;background-color: #F2F2F2;height: 100% !important;width: 100% !important;" offset="0" topmargin="0" leftmargin="0" marginwidth="0" marginheight="0"> 
     <center>
@@ -62,7 +56,7 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 															<tbody>
 																<tr>
 																<td class="mcnTextContent" style="padding-top: 0;padding-left: 18px;padding-bottom: 9px;padding-right: 18px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #606060;font-family: Helvetica;font-size: 11px;line-height: 125%;text-align: left;" valign="top">
-									
+
 																<div style="text-align: right;">
 																	<a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias-3-all.php?id_lanza=<? echo "$id_lanza"; ?>" target="_self" style="word-wrap: break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-weight: normal;text-decoration: underline;">Abre el mail en tu navegador</a><br>
 																	<!--a href="#" target="_self" style="word-wrap: break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #606060;font-weight: normal;text-decoration: underline;">Descarga el pdf</a-->
@@ -80,23 +74,23 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 											</tr>
 										</tbody>
 									</table>
-												
+
 								</td>
 							</tr>
 							<tr>
 								<td style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" align="center" valign="top">
 									<!-- BEGIN HEADER // -->
 									<?php
-									
+
 									$x = 1; 
 									$result_sql_all_news = execute_sql($sql_all_news_lanza);
-									while( $x < 4 ) {
+									while ($x < 4 && ($RS = mysqli_fetch_array($result_sql_all_news))) {
 										$x++;
-										$RS = mysqli_fetch_array($result_sql_all_news) ;
+
 										$id_new = $RS["id_news"];
 										$titulo = $RS["titulo"];
 										$imagen = $RS["imagen"];
-										$texto = $RS["texto"];
+										$texto = (string) ($RS["texto"] ?? "");
 										$texto = preg_replace('@(\[web=([^\]]*)]([^\]]*)\[\/web\])@', '<a href="\2" class="estilolink" target="_self">\3</a>', $texto);
 										$destino = $RS["destino"];
 										$id_lanzamiento_imagen = $RS["id_lanzamiento_imagen"];
@@ -107,7 +101,7 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 												<td class="headerContainer" style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign="top">
 													<table class="mcnImageBlock" style="min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%" cellspacing="0" cellpadding="0" border="0">
 													<tbody class="mcnImageBlockOuter">
-													<h1 align="center" style="color: #FFFFFF;"><? echo "$titulo"; ?></h1>
+													<h1 align="center" style="color: #FFFFFF;"><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h1>
 													<tr>
 														<td style="padding: 0px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class="mcnImageBlockInner" valign="top">
 															<table class="mcnImageContentContainer" style="min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" align="left" width="100%" cellspacing="0" cellpadding="0" border="0">
@@ -115,9 +109,9 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 																	<tr>
 																		<td class="mcnImageContent" style="padding-right: 0px;padding-left: 0px;padding-top: 0;padding-bottom: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign="top">
 																		<a href="http://www.soloviajesdelujo.com/newsletter/ofertas/news-agencias-3-all.php?id_lanza=<? echo "$id_lanza"; ?>">
-																		
+
 																		<img alt="" src="../images/<? echo "$id_lanzamiento_imagen"; ?>/<? echo "$imagen"; ?>" style="max-width: 1240px;padding-bottom: 0;display: inline !important;vertical-align: bottom;border: 0;outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;" class="mcnImage" align="left" width="600">
-																		
+
 																		</a>
 																		</td>
 																	</tr>
@@ -131,17 +125,17 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 													<table class="mcnDividerBlock" style="min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%" cellspacing="0" cellpadding="0" border="0">
 
 													</table>
-													
+
 													<table class="mcnTextBlock" style="border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%" cellspacing="0" cellpadding="0" border="0">
 													<tbody class="mcnTextBlockOuter">
 														<tr>
 															<td class="mcnTextBlockInner" style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign="top">
-																
+
 																<table class="mcnTextContentContainer" style="border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" align="left" width="600" cellspacing="0" cellpadding="0" border="0">
 																	<tbody><tr>
-																		
+
 																		<td class="mcnTextContent" style="padding-top: 9px;padding-right: 18px;padding-bottom: 9px;padding-left: 18px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-family: Helvetica;font-size: 15px;line-height: 150%;text-align: left;" valign="top">
-																		
+
 																			<div style="text-align: left;"><span style="font-size:13px"><span style="font-family:arial,helvetica neue,helvetica,sans-serif"><strong><? echo "$texto"; ?></span></span></div>
 
 																		</td>
@@ -151,24 +145,24 @@ $sql_all_news_lanza = sql_all_news_lanza($id_lanza);
 															</td>
 
 														</tr>
-																																							
+
 													</tbody>
 
 
 													</table>
 													<?php }
-			
+
 		?>  	
 													<table class="mcnTextBlock" style="border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%" cellspacing="0" cellpadding="0" border="0">
 													<tbody class="mcnTextBlockOuter">
 														<tr>
 															<td class="mcnTextBlockInner" style="mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" valign="top">
-																
+
 																<table class="mcnTextContentContainer" style="border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" align="left" width="600" cellspacing="0" cellpadding="0" border="0">
 																	<tbody><tr>
-																		
+
 																		<td class="mcnTextContent" style="padding-top: 9px;padding-right: 18px;padding-bottom: 9px;padding-left: 18px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-family: Helvetica;font-size: 15px;line-height: 150%;text-align: left;" valign="top">
-																		
+
 																			<div style="text-align: center;"><span style="font-size:12px"><span style="font-family:arial,helvetica neue,helvetica,sans-serif"><strong><h2>!SOLICITA 3 DESEOS!</h2></strong>
 HACER EL VIAJE DE MIS SUE&Ntilde;OS
 &Uacute;NICO PARA MI Y LOS M&Iacute;OS
@@ -183,7 +177,7 @@ Bloqueos a&eacute;reos a todos los destinos a nivel internacional, tarifas a&eac
 																	</tr>
 																</tbody></table>
 
-																
+
 															</td>
 														</tr>
 													</tbody>
@@ -195,9 +189,9 @@ Bloqueos a&eacute;reos a todos los destinos a nivel internacional, tarifas a&eac
 
 																<table style="max-width: 100%;min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class="mcnTextContentContainer" align="left" width="100%" cellspacing="0" cellpadding="0" border="0">
 																	<tbody><tr>
-																		
+
 																		<td class="mcnTextContent" style="padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 18px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-family: Helvetica;font-size: 15px;line-height: 150%;text-align: left;" valign="top">
-																		
+
 																			<div style="text-align: center;">
 													<hr><span style="font-size:11px"><span style="font-family:arial,helvetica neue,helvetica,sans-serif">
 													Grupo Global MPS Viajes y Cruceros S.L informa que en virtud de la Ley en el RGPD (Reglamento (UE) 2016/679), les proporcionamos la Informaci&oacute;n Detallada de Protecci&oacute;n de Datos. <a href="https://www.soloviajesdelujo.com/terminos-condiciones.html" style="word-wrap: break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #6DC6DD;font-weight: normal;text-decoration: underline;">LEY</a>. Puede ejercer su derecho de acceso, rectificaci&oacute;n, cancelaci&oacute;n u oposici&oacute;n, dirigiéndose por escrito a Grupo Global MPS Viajes y Cruceros S.L (<a href="mailto:info@soloviajesdelujo.com" target="_self" style="word-wrap: break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #6DC6DD;font-weight: normal;text-decoration: underline;">info@soloviajesdelujo.com</a>) o a trav&eacute;s del enlace de BAJA al pie de esta comunicaci&oacute;n.</span></span></div>
@@ -239,15 +233,15 @@ Bloqueos a&eacute;reos a todos los destinos a nivel internacional, tarifas a&eac
 							<table align="left" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;">
 							<tr>
 							<![endif]-->
-							
+
 							<!--[if mso]>
 							<td valign="top" width="600" style="width:600px;">
 							<![endif]-->
 							<table style="max-width: 100%;min-width: 100%;border-collapse: collapse;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" class="mcnTextContentContainer" align="left" width="100%" cellspacing="0" cellpadding="0" border="0">
 								<tbody><tr>
-									
+
 									<td class="mcnTextContent" style="padding-top: 0;padding-right: 18px;padding-bottom: 9px;padding-left: 18px;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #FFFFFF;font-family: Helvetica;font-size: 11px;line-height: 125%;text-align: left;" valign="top">
-									
+
 										<em>Copyright © 2017 Grupo Global MPS Viajes y Cruceros S.L, All rights reserved.</em><br>
 				<br>
 
@@ -272,7 +266,7 @@ Bloqueos a&eacute;reos a todos los destinos a nivel internacional, tarifas a&eac
 			</tbody>
 		</table>
    </center>
-         
-	
+
+
 </body>
 </html>

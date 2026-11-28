@@ -45,6 +45,9 @@ td:has(>.svl-admin-sidebar)+td{width:auto!important;vertical-align:top}
 .svl-admin-note{margin:20px 0;padding:10px 14px;border-left:3px solid #c29b4d;background:#eee;color:#555;font-size:13px}
 .svl-admin-note.svl-admin-error{border-left-color:#a33;background:#fff0ed;color:#922}
 .svl-admin-danger{color:#922!important}.svl-admin-muted{color:#777}
+.svl-admin-delete-form{display:inline;margin:0}
+.svl-admin-delete-button{padding:0;border:0;background:none;color:#00e;font:inherit;text-decoration:underline;cursor:pointer}
+.svl-admin-delete-button:focus-visible{outline:2px solid #c29b4d;outline-offset:2px}
 .svl-list-filter,.svl-list-pager,.svl-list-pager .svl-list-pages,.svl-list-pager .svl-list-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .svl-list-filter{align-items:flex-end;margin-bottom:12px}
 .svl-list-filter label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:13px}

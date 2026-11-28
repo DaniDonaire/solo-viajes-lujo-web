@@ -14,7 +14,7 @@ function seConnecter() {
 		die('Error de Conexiónnn (' . $link->connect_errno . ') '. $link->connect_error);
 	}
 
-	$link->set_charset("utf8");
+	$link->set_charset("utf8mb4");
 	return $link;
 
 }

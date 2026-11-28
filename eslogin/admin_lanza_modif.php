@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__.'/includes/bootstrap.php';
 // Importation des fichiers
 include('includes/sql_admin.php');
 include('includes/execute_sql_admin.php');
 
-// Récupération des parametres
+// RÃ©cupÃ©ration des parametres
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
 if ($id === null || $id === false) {
 	http_response_code(404);
@@ -11,7 +12,7 @@ if ($id === null || $id === false) {
 }
 
 
-// Création des requettes sql
+// CrÃ©ation des requettes sql
 $sql_lanza_id = sql_lanza_id($id);
 
 // Execution des requettes Sql
@@ -46,7 +47,7 @@ $result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 	<TITLE>Modificar el banner</TITLE>
 
 <script language="JavaScript" type="text/JavaScript">
@@ -88,7 +89,8 @@ $result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
 			</td>
 			</tr>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_lanza_modif_script.php" onSubmit="return controle();" enctype="multipart/form-data">
-				<input type="hidden" name="id_lanza" value="<? echo "$id_lanza"; ?>">
+                <?php svl_admin_csrf_field(); ?>
+				<input type="hidden" name="id_lanza" value="<?= svl_admin_escape($id_lanza) ?>">
 				
 											
 					<tr>
@@ -97,7 +99,7 @@ $result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">titulo :</font>
 							</strong>
 							<br>
-							<input name="titulo" type="text" size="80" value="<? echo "$titulo"; ?>">
+							<input name="titulo" type="text" size="80" value="<?= svl_admin_escape($titulo) ?>">
 						</td>
 					</tr>	
 	<tr>
@@ -106,7 +108,7 @@ $result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Texto click :</font>
 							</strong>
 							<br>
-							<input name="texto_click" type="text" size="80" value="<? echo "$texto_click"; ?>">
+							<input name="texto_click" type="text" size="80" value="<?= svl_admin_escape($texto_click) ?>">
 						</td>
 					</tr>
 								<tr>
@@ -136,7 +138,7 @@ $result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Texto cabecera : </font>
 							</strong>
 							<br>
-							<textarea name="texto_cabecera" cols="80" rows="4"><? echo "$texto_cabecera"; ?></textarea>
+							<textarea name="texto_cabecera" cols="80" rows="4"><?= svl_admin_escape($texto_cabecera) ?></textarea>
 						</td>
 					</tr>	
 					

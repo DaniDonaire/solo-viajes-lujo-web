@@ -1,4 +1,7 @@
-ï»¿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<?php
+require_once __DIR__.'/includes/bootstrap.php';
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML>
 <HEAD>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -37,6 +40,7 @@
 		<td align="center" width="600">
 			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Anadir lanzamiento</font></strong>
 			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_lanza_add_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+                <?php svl_admin_csrf_field(); ?>
 				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
 															
 					<tr>
@@ -54,7 +58,7 @@
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Texto click :</font>
 							</strong>
 							<br>
-							<input name="texto_click" type="text" size="80" value="Click aquí si no visualiza correctamente este mensaje">
+							<input name="texto_click" type="text" size="80" value="Click aquÃ­ si no visualiza correctamente este mensaje">
 						</td>
 					</tr>
 					<tr>
@@ -99,7 +103,7 @@
 								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Texto cabecera :</font>
 							</strong>
 							<br>
-							<textarea name="texto_cabecera" cols="80" rows="4">¡Solicite 3 deseos¡<br>Hacer el viaje de mis sueños.Único para mí y los míos.<br>Con la mejor relación calidad precio del mercado.<br>www.soloviajesdelujo.com<br>902106359 / 933621351 - info@soloviajesdelujo.com</textarea>
+							<textarea name="texto_cabecera" cols="80" rows="4">Â¡Solicite 3 deseosÂ¡<br>Hacer el viaje de mis sueÃ±os.Ãšnico para mÃ­ y los mÃ­os.<br>Con la mejor relaciÃ³n calidad precio del mercado.<br>www.soloviajesdelujo.com<br>902106359 / 933621351 - info@soloviajesdelujo.com</textarea>
 						</td>
 					</tr>		
 					<tr>

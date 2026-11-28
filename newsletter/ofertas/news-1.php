@@ -1,21 +1,15 @@
 <?php
 
-include ("../../include/sql.php");
-include ("../../include/execute_sql.php");
+require __DIR__.'/../../include/newsletter-preview.php';
 
-if ($_GET["id_lanza"] != ""){
-	$id_lanza = $_GET["id_lanza"];
-}
-else {
-	$id_lanza = 1;
-}
+
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <head>
     <!--[if IE 6]>
     <xml:namespace ns="urn:schemas-microsoft-com:vml" prefix="v" />
     <![endif]-->
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Soloviajesdelujo - ofertas</title>
     <meta name="title" content="" />
     <meta name="description" content="" />
@@ -31,7 +25,7 @@ else {
 </head>
 <body bgcolor="#4C4747">
 	<div id="page-container">
-		<center><font face="Verdana,Arial" size="1"><a style="color: #000;" href="https://www.soloviajesdelujo.com/newsletter/ofertas/news-1.php?id_lanza=<? echo "$id_lanza"; ?>"">Clic aquí si no visualiza correctamente este mensaje</a></font></center>
+		<center><font face="Verdana,Arial" size="1"><a style="color: #000;" href="https://www.soloviajesdelujo.com/newsletter/ofertas/news-1.php?id_lanza=<? echo "$id_lanza"; ?>"">Clic aquÃ­ si no visualiza correctamente este mensaje</a></font></center>
 		<div id="page-content">
             <div id="content">
 				<div id="sdv-thematique">
@@ -54,7 +48,7 @@ while($RS = mysqli_fetch_array($result_sql_all_news))
 		$id_new = $RS["id_news"];
 		$titulo = $RS["titulo"];
 		$imagen = $RS["imagen"];
-		$texto = $RS["texto"];
+		$texto = (string) ($RS["texto"] ?? "");
 		$texto = preg_replace('@(\[web=([^\]]*)]([^\]]*)\[\/web\])@', '<a href="\2" class="estilolink" target="_blank">\3</a>', $texto);
 		$descuento = $RS["descuento"];	
 		$destino = $RS["destino"];		
@@ -65,7 +59,7 @@ while($RS = mysqli_fetch_array($result_sql_all_news))
 						<div class="thematique">
 							<div class="th-txt">
 								<div class="th-titre-pct">
-									<div class="th-titre"><? echo "$titulo"; ?></div>
+									<div class="th-titre"><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></div>
 										<?php if ($descuento > 0) { ?> 
 										<div class="th-pct">- <? echo "$descuento"; ?> % </div>
 										<?php } ?> 
