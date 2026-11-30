@@ -1,171 +1,83 @@
 <?php
 require_once __DIR__.'/includes/bootstrap.php';
-// Importation des fichiers
-include('includes/sql_admin.php');
-include('includes/execute_sql_admin.php');
-
-$id_lanzamiento_1 = filter_input(INPUT_POST, 'id_lanzamiento_1', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1))) ?: 0;
-$id_lanzamiento_2 = filter_input(INPUT_POST, 'id_lanzamiento_2', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1))) ?: 0;
-
+require __DIR__.'/includes/copy-news.php';
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<HTML>
-<HEAD>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-	<TITLE>Para agregar una oferta</TITLE>
-
-<script language="JavaScript" type="text/JavaScript">
-	// Fonction qui permet de controler le formulaire avant de l'envoyer
-	function controle()
-	{
-		// Test sur le champs 'form_nombre'
-		if (document.formulaire.id_news.value == "0")
-		{
-			alert("informar la news principal !");
-			document.formulaire.id_news.focus();
-			return false;
-		}
-
-		// Si tout les test sont OK, envoye du formulaire au fichier 'admin_banners_add_script.php'
-		return window.svlSubmitAdminForm(document.formulaire);
-	}
-	function recargar()
-	{
-		document.formulaire.action="admin_copiarNews_add.php";
-		document.formulaire.submit();
-	}
-</script>
-</HEAD>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Copiar viajes</title>
+    <script>
+    function svlCopySubmit(event, form) {
+        if (event.submitter && event.submitter.name === 'copy_filter') return true;
+        if (form.id_lanzamiento_1.value === '0') {
+            window.alert('Elige el lanzamiento de destino para guardar la copia.');
+            form.id_lanzamiento_1.focus();
+            return false;
+        }
+        if (form.id_news.value === '0') {
+            window.alert('Elige el viaje que quieres copiar.');
+            form.id_news.focus();
+            return false;
+        }
+        return window.svlSubmitAdminForm ? window.svlSubmitAdminForm(form) : true;
+    }
+    </script>
+</head>
 <body>
-
-<table width="800px"  border="0" cellspacing="0" cellpadding="0">
-	<tr>
-		<td colspan="3"><img src="top.jpg" width="800" height="120" ></td>
-	</tr>
-	<tr>
-		<td valign="top" width="200">
-<?php
-		include("includes/menu.php");
-		
-		$sql_all_lanzamientos = sql_all_lanzamientos();
-		$result_all_lanzamientos = execute_sql($sql_all_lanzamientos);
-
-		if ($id_lanzamiento_2 > 0){
-			$sql_all_titulos = sql_all_titulos($id_lanzamiento_2);
-			$result_all_titulos = execute_sql($sql_all_titulos);
-						
-		}
-		else { 
-			$sql_all_titulos = sql_all_titulos_defecto();
-			$result_all_titulos = execute_sql($sql_all_titulos);
-			
-		}
-		
-		//echo $sql_otros_titulos;
-?>
-
-		</td>
-		<td align="center" width="600">
-			<strong><font color="#CC0000" size="2" face="Arial, Helvetica, sans-serif">Copiar News</font></strong>
-			<form name="formulaire" method="post" accept-charset="UTF-8" action="admin_copiarNews_add_script.php" onSubmit="return controle();" enctype="multipart/form-data">
+<table width="800" border="0" cellspacing="0" cellpadding="0">
+    <tr><td colspan="2"><img src="top.jpg" width="800" height="120" alt=""></td></tr>
+    <tr>
+        <td valign="top" width="200"><?php require __DIR__.'/includes/menu.php'; ?></td>
+        <td width="600" valign="top">
+            <h1>Copiar viajes</h1>
+            <p>Puedes copiar cualquier viaje guardado. El viaje original se conserva.</p>
+            <?php if ($copyError !== ''): ?>
+                <p class="svl-admin-note svl-admin-error" role="alert"><?= svl_admin_escape($copyError) ?></p>
+            <?php else: ?>
+            <form name="formulaire" method="post" accept-charset="UTF-8" action="admin_copiarNews_add_script.php" onsubmit="return svlCopySubmit(event, this);">
                 <?php svl_admin_csrf_field(); ?>
-				<table width="100%" border="0" cellspacing="5" cellpadding="5" align="left">
-
-					<tr>
-						<td colspan="3">
-							<strong>
-								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Lanzamiento a copiar:</font>
-							</strong>
-							<br>
-										<select name="id_lanzamiento_1">
-<?php
-											// Afficher tout les armateurs pour le choix
-											while( $RS = mysqli_fetch_array($result_all_lanzamientos) )
-											{
-												$id_lanzamiento = $RS["id_lanzamiento"];
-												$nombre = $RS["nombre"];
-												
-												if ($id_lanzamiento_1 == $id_lanzamiento)
-												{
-?>
-											<option value="<?= svl_admin_escape($id_lanzamiento) ?>" selected="selected"><?= svl_admin_escape($nombre) ?></option>
-<?php
-												} else {
-?>											
-											<option value="<?= svl_admin_escape($id_lanzamiento) ?>"><?= svl_admin_escape($nombre) ?></option>
-<?php
-												}
-											}
-?>												
-										</select>
-									</td>
-					</tr>
-					
-					<tr>
-						<td colspan="3">
-							<strong>
-								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Lanzamiento para copiar:</font>
-							</strong>
-							<br>
-										<select name="id_lanzamiento_2" onchange="recargar()">
-<?php
-											// Afficher tout les armateurs pour le choix
-											mysqli_data_seek($result_all_lanzamientos, 0);
-											while( $RS = mysqli_fetch_array($result_all_lanzamientos) )
-											{
-												$id_lanzamiento = $RS["id_lanzamiento"];
-												$nombre = $RS["nombre"];
-												
-												if ($id_lanzamiento_2 == $id_lanzamiento)
-												{
-?>
-											<option value="<?= svl_admin_escape($id_lanzamiento) ?>" selected="selected"><?= svl_admin_escape($nombre) ?></option>
-<?php
-												} else {
-?>											
-											<option value="<?= svl_admin_escape($id_lanzamiento) ?>"><?= svl_admin_escape($nombre) ?></option>
-<?php
-												}
-											}
-?>												
-										</select>
-									</td>
-					</tr>
-					
-					<tr>
-						<td colspan="3">
-							<strong>
-								<font color="#000099" size="2" face="Arial, Helvetica, sans-serif">Titulo :</font>
-							</strong>
-							<br>
-										<select name="id_news">
-<?php
-											// Afficher tout les armateurs pour le choix
-											while( $RS = mysqli_fetch_array($result_all_titulos) )
-											{
-												$id_new = $RS["id_news"];
-												$titulo = $RS["titulo"];
-?>
-											<option value="<?= svl_admin_escape($id_new) ?>"><?= svl_admin_escape($titulo) ?></option>
-<?php
-											}
-?>
-										</select>
-									</td>
-					</tr>
-					
-					<tr>
-					<tr>
-						<td>&nbsp;</td>
-						<td>&nbsp;</td>
-					</tr>
-					<tr>
-						<td colspan="2" align="center"><input type="submit" name="Submit" value="Envoyer"></td>
-				</table>
-			</form>
-		</td>
-	</tr>
+                <table width="100%" border="0" cellspacing="5" cellpadding="5">
+                    <tr><td>
+                        <label for="copy-destination"><strong>Lanzamiento de destino (dónde se guardará la copia)</strong></label><br>
+                        <select id="copy-destination" name="id_lanzamiento_1" required>
+                            <option value="0">Elegir lanzamiento de destino</option>
+                            <?php foreach ($copyLaunches as $launch): ?>
+                                <option value="<?= (int) $launch['id_lanzamiento'] ?>"<?= $copyDestination === (int) $launch['id_lanzamiento'] ? ' selected' : '' ?>><?= svl_admin_escape($launch['nombre']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </td></tr>
+                    <tr><td>
+                        <label for="copy-source"><strong>Origen del viaje</strong></label><br>
+                        <select id="copy-source" name="id_lanzamiento_2">
+                            <option value="0"<?= $copySource === 0 ? ' selected' : '' ?>>Todos los lanzamientos</option>
+                            <?php foreach ($copyLaunches as $launch): ?>
+                                <option value="<?= (int) $launch['id_lanzamiento'] ?>"<?= $copySource === (int) $launch['id_lanzamiento'] ? ' selected' : '' ?>><?= svl_admin_escape($launch['nombre']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </td></tr>
+                    <tr><td>
+                        <label for="copy-search"><strong>Buscar por título</strong></label><br>
+                        <input id="copy-search" type="search" name="q" value="<?= svl_admin_escape($copySearch) ?>" size="50" maxlength="500">
+                        <button type="submit" name="copy_filter" value="1" formaction="admin_copiarNews_add.php" formnovalidate>Mostrar viajes</button>
+                    </td></tr>
+                    <tr><td>
+                        <label for="copy-offer"><strong>Viaje que quieres copiar</strong></label><br>
+                        <select id="copy-offer" name="id_news" required style="width:100%;max-width:600px">
+                            <option value="0">Elegir viaje</option>
+                            <?php foreach ($copyOffers as $offer): ?>
+                                <option value="<?= (int) $offer['id_news'] ?>"<?= $copySelected === (int) $offer['id_news'] ? ' selected' : '' ?>><?= svl_admin_escape('#'.$offer['id_news'].' · '.$offer['titulo'].' — '.($offer['launch_name'] ?? 'Sin lanzamiento')) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p><?= number_format(count($copyOffers), 0, ',', '.') ?> viajes disponibles<?= $copySource > 0 || $copySearch !== '' ? ' con estos filtros' : ' de todos los lanzamientos' ?>.</p>
+                        <?php if (!$copyOffers): ?><p>No hay viajes con estos filtros. Prueba otro título o elige «Todos los lanzamientos».</p><?php endif; ?>
+                    </td></tr>
+                    <tr><td><button type="submit" name="Submit" data-primary-submit<?= !$copyOffers || !$copyLaunches ? ' disabled' : '' ?>>Copiar viaje</button></td></tr>
+                </table>
+            </form>
+            <?php endif; ?>
+        </td>
+    </tr>
 </table>
-
 </body>
 </html>

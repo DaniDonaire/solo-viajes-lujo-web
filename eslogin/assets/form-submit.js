@@ -15,7 +15,7 @@
         if (pending.has(form)) return false;
 
         pending.add(form);
-        var button = form.querySelector('[type="submit"]');
+        var button = form.querySelector('[data-primary-submit]') || form.querySelector('[type="submit"]');
         if (button) button.disabled = true;
         var uncertain = 'El servidor no ha confirmado el guardado. Comprueba el listado antes de volver a publicar.';
         fetch(form.action, {
